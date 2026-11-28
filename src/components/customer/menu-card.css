@@ -1,0 +1,30 @@
+/* Kartu menu yang bisa dibalik: depan = foto, belakang = deskripsi. */
+.mc { perspective: 1100px; aspect-ratio: 4 / 5; }
+.mc-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .1, .2, 1); }
+.mc-flipped .mc-inner { transform: rotateY(180deg); }
+.mc-face { position: absolute; inset: 0; overflow: hidden; border-radius: var(--r-card, 1.5rem); border: var(--card-border, 1px solid var(--line)); box-shadow: var(--card-shadow, none); background: var(--surface); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mc-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: .55rem; padding: 1rem; cursor: pointer; }
+
+.mc-hit { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.mc-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mc-initial { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--font-fraunces), Georgia, serif; font-size: 4rem; font-weight: 600; color: var(--gold); background: color-mix(in srgb, var(--champagne) 28%, var(--surface)); }
+.mc-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .74) 0%, rgba(0, 0, 0, .25) 38%, transparent 62%); }
+.mc-info { position: absolute; left: .9rem; right: 3.7rem; bottom: .8rem; display: grid; color: #fff; }
+.mc-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 800; line-height: 1.2; }
+.mc-price { font-weight: 700; color: var(--champagne); }
+.mc-plus { position: absolute; right: .7rem; bottom: .7rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--r-btn, 50%); background: var(--brand); color: var(--brand-ink); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); cursor: pointer; }
+.mc-qty { position: absolute; top: .7rem; left: .7rem; display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .45rem; border-radius: 99px; background: var(--brand); color: var(--brand-ink); font-size: .85rem; font-weight: 800; }
+.mc-badge { position: absolute; top: .7rem; left: .7rem; z-index: 1; }
+.mc-qty-low { top: 2.6rem; }
+.mc-out { position: absolute; top: .7rem; right: .7rem; padding: .2rem .7rem; border-radius: 99px; background: rgba(0, 0, 0, .66); color: #fff; font-size: .8rem; font-weight: 700; }
+.mc-tap { position: absolute; top: .7rem; right: .7rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: rgba(255, 255, 255, .85); color: #111; }
+
+.mc-title { margin: 0; font-family: var(--font-fraunces), Georgia, serif; font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
+.mc-desc { flex: 1; margin: 0; overflow-y: auto; color: var(--ink-soft, var(--muted)); font-size: .9rem; line-height: 1.5; }
+.mc-meta { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mc-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .65rem; border-radius: 99px; background: var(--surface-2, #f7f7f5); color: var(--muted); font-size: .78rem; font-weight: 700; }
+.mc-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.mc-foot b { color: var(--gold); }
+.mc-add { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.6rem; padding: 0 1rem; border: 0; border-radius: var(--r-btn, 99px); background: var(--brand); color: var(--brand-ink); font-weight: 800; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { .mc-inner { transition: none; } }

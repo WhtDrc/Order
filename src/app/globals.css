@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Tema bersih putih. --store-brand ditimpa per toko (store_settings.primary_color). */
+:root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f7f7f5;
+  --ink: #161616;
+  --ink-soft: #555555;
+  --muted: #9a9a9a;
+  --line: #eeeeee;
+  --brand: var(--store-brand, #17382d);
+  --brand-ink: #ffffff;
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, transparent);
+  --gold: #b08d4f;
+  --champagne: #c9a66b;
+  --danger: #c0392b;
+  --success: #27ae60;
+  --ring: color-mix(in srgb, var(--brand) 30%, transparent);
+  /* Bentuk bawaan. Tema toko menimpa ini lewat <style> di halaman pelanggan. */
+  --r-card: 1.5rem;
+  --r-btn: 999px;
+  --card-border: 1px solid var(--line);
+  --card-shadow: none;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-champagne: var(--champagne);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@layer utilities {
+  .t-card {
+    border-radius: var(--r-card);
+    border: var(--card-border);
+    box-shadow: var(--card-shadow);
+    background: var(--surface);
+  }
+  .item-badge {
+    display: inline-flex; align-items: center; padding: .15rem .6rem; border-radius: 99px;
+    font-size: .72rem; font-weight: 800; letter-spacing: .02em; line-height: 1.3;
+    background: var(--ink); color: var(--background);
+  }
+  .item-badge[data-kind="best"] { background: var(--champagne); color: #161616; }
+  .item-badge[data-kind="new"] { background: var(--brand); color: var(--brand-ink); }
+  .item-badge[data-kind="spicy"] { background: var(--danger); color: #fff; }
+  .item-badge[data-kind="veg"] { background: var(--success); color: #fff; }
+  .card {
+    @apply rounded-3xl border border-line bg-surface;
+  }
+  .card-2 {
+    @apply rounded-3xl border border-line bg-surface-2;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}

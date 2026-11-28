@@ -1,0 +1,22 @@
+.receipt-print {
+  background: #fff;
+  color: #111;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px dashed #bbb;
+  border-radius: 12px;
+  padding: 16px;
+}
+.receipt-print .r-sep { border-top: 1px dashed #999; margin: 10px 0; }
+.receipt-print .r-row { display: flex; justify-content: space-between; gap: 12px; }
+.receipt-print .r-center { text-align: center; }
+.receipt-print .r-opt { color: #555; padding-left: 14px; }
+
+/* Cetak: hanya struk yang tampil, lebar kertas thermal 80mm. */
+@media print {
+  body * { visibility: hidden; }
+  .receipt-print, .receipt-print * { visibility: visible; }
+  .receipt-print { position: fixed; left: 0; top: 0; width: 80mm; border: 0; border-radius: 0; padding: 4mm; }
+  @page { margin: 0; }
+}
