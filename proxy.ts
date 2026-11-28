@@ -6,7 +6,7 @@ const COOKIE = "store-slug";
 
 // Routing toko lewat jalur: /s/[slug]/...  (alternatif subdomain, buat yang belum punya domain sendiri).
 // Saat masuk lewat /s/[slug], slug disimpan di cookie supaya navigasi internal (Link /po, /login, dst) tetap ke toko yang sama.
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Rute platform tidak pernah pakai konteks toko.
