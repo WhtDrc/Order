@@ -1,22 +1,44 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { updateSession } from "@/lib/supabase/proxy";
+import { NextRequest, NextResponse } from "next/server";
 
-// Next.js 16: proxy.ts menggantikan middleware.ts.
-// Hanya memastikan sudah login untuk area staf toko (/kasir, /admin) dan panel platform (/platform).
-// Role dan toko dicek di server (requireStaff / requirePlatformAdmin) dan oleh RLS.
-export async function proxy(request: NextRequest) {
-  const { response, user } = await updateSession(request);
-  const path = request.nextUrl.pathname;
-  const isPlatform = path === "/platform" || path.startsWith("/platform/");
-  if (user || path === "/platform/login") return response;
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
+const RESERVED = new Set(["www", "app", "api", "admin", "platform", "login", "static", "mail", "support", "localhost"]);
+const COOKIE = "store-slug";
 
-  const url = request.nextUrl.clone();
-  url.pathname = isPlatform ? "/platform/login" : "/login";
-  url.search = "";
-  if (!isPlatform) url.searchParams.set("next", path);
-  const redirect = NextResponse.redirect(url);
-  response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
-  return redirect;
+// Routing toko lewat jalur: /s/[slug]/...  (alternatif subdomain, buat yang belum punya domain sendiri).
+// Saat masuk lewat /s/[slug], slug disimpan di cookie supaya navigasi internal (Link /po, /login, dst) tetap ke toko yang sama.
+export function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+
+  // Rute platform tidak pernah pakai konteks toko.
+  const isPlatform = pathname === "/platform" || pathname.startsWith("/platform/");
+
+  const match = pathname.match(/^\/s\/([^/]+)(\/.*)?$/);
+  if (match && !isPlatform) {
+    const slug = match[1].toLowerCase();
+    if (SLUG_RE.test(slug) && !RESERVED.has(slug)) {
+      const rest = match[2] || "/";
+      const url = req.nextUrl.clone();
+      url.pathname = rest;
+      const headers = new Headers(req.headers);
+      headers.set("x-store-slug", slug);
+      const res = NextResponse.rewrite(url, { request: { headers } });
+      res.cookies.set(COOKIE, slug, { path: "/", sameSite: "lax", httpOnly: false });
+      return res;
+    }
+  }
+
+  if (!isPlatform) {
+    const fromCookie = req.cookies.get(COOKIE)?.value;
+    if (fromCookie && SLUG_RE.test(fromCookie) && !RESERVED.has(fromCookie)) {
+      const headers = new Headers(req.headers);
+      headers.set("x-store-slug", fromCookie);
+      return NextResponse.next({ request: { headers } });
+    }
+  }
+
+  return NextResponse.next();
 }
 
-export const config = { matcher: ["/kasir/:path*", "/admin/:path*", "/platform/:path*"] };
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+};
