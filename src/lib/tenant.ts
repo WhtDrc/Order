@@ -60,7 +60,12 @@ async function requestHost(): Promise<string | null> {
 }
 
 /** Slug yang diminta lewat alamat (belum tentu toko yang aktif). */
-export const getRequestedSlug = cache(async (): Promise<string | null> => slugFromHost(await requestHost()));
+export const getRequestedSlug = cache(async (): Promise<string | null> => {
+  const h = await headers();
+  const viaHeader = h.get("x-store-slug");
+  if (viaHeader && SLUG_RE.test(viaHeader) && !RESERVED_SLUGS.includes(viaHeader)) return viaHeader;
+  return slugFromHost(await requestHost());
+});
 
 /** Toko untuk request ini, atau null (domain utama / toko tidak ada / toko dinonaktifkan). */
 export const getTenant = cache(async (): Promise<Tenant | null> => {
@@ -76,5 +81,7 @@ export async function requireTenant(): Promise<Tenant> {
 
 /** True kalau request datang dari domain utama (bukan alamat toko). Dipakai untuk panel platform. */
 export async function isPlatformHost(): Promise<boolean> {
+  const h = await headers();
+  if (h.get("x-store-slug")) return false;
   return subdomainFromHost(await requestHost()) === null;
 }

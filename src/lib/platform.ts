@@ -1,4 +1,5 @@
 import "server-only";
+import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isPlatformHost } from "@/lib/tenant";
@@ -21,8 +22,16 @@ export async function requirePlatformAdmin() {
   return { id: user.id, email: user.email as string };
 }
 
-/** Alamat publik sebuah toko, mis. https://kopibudi.domainkamu.com */
-export function storeUrl(slug: string): string {
+/** Alamat publik sebuah toko. Bisa subdomain (https://slug.domain) atau jalur (https://domain/s/slug) kalau belum punya domain sendiri. */
+export async function storeUrl(slug: string): Promise<string> {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+
+  const mode = process.env.NEXT_PUBLIC_STORE_ROUTING;
+  const usePath = mode === "path" || (!mode && host.includes("vercel.app"));
+  if (usePath) return `${proto}://${host}/s/${slug}`;
+
   const root = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "localhost:3000";
   return `${root.startsWith("localhost") ? "http" : "https"}://${slug}.${root}`;
 }

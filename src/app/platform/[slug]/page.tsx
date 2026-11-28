@@ -24,7 +24,7 @@ export default async function TenantPage({ params, searchParams }: { params: Pro
     admin.from("tenant_integrations").select("*").eq("tenant_id", tenant.id).maybeSingle(),
     admin.from("profiles").select("id, username, full_name, is_active").eq("tenant_id", tenant.id).eq("role", "owner").order("created_at"),
   ]);
-  const url = storeUrl(tenant.slug);
+  const url = await storeUrl(tenant.slug);
   const filled = (v: unknown) => (v ? "sudah diisi (kosongkan kolom untuk mempertahankan)" : "belum diisi");
 
   return (
