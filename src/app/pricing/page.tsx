@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import styles from "./pricing.module.css";
-import { storeUrl } from "@/lib/store-url";
+import { DEMO_URL } from "@/lib/demo-url";
 
-const DEMO_URL = storeUrl("demo-1");
 const features = [
   "QR Self-Ordering untuk pelanggan dine-in",
   "Pre-Order dengan jadwal pengambilan",

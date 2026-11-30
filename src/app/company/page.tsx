@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import styles from "./company.module.css";
-import { storeUrl } from "@/lib/store-url";
+import { DEMO_URL } from "@/lib/demo-url";
 
-const DEMO_URL = storeUrl("demo-1");
 export const metadata: Metadata = {
   title: "Q-Order — Digital Ordering for Modern F&B",
   description:
