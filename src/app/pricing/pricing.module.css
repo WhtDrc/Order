@@ -8,3 +8,63 @@
 @media(max-width:900px){.heroDecoration{right:-65px;opacity:.2}.heroInner{padding-block:90px}.planCard{grid-template-columns:1fr}.planMain{padding:38px}.planMain h3{margin-top:45px}.planDetails{padding:38px}.valueSection{grid-template-columns:1fr;gap:30px}.footerInner{grid-template-columns:1fr 1fr}.footerInner>div:first-child{grid-column:1/-1}}
 @media(max-width:680px){.navLinks,.navCta{display:none}.nav{grid-template-columns:1fr auto}.mobileMenu{display:block}.hero{min-height:520px}.heroInner{width:calc(100% - 32px);padding:75px 0}.hero h1{font-size:clamp(48px,13vw,72px)}.heroInner>p{font-size:15px}.heroDecoration{width:230px;height:230px;right:-100px;top:65%;border-radius:55px}.heroDecoration span{font-size:110px}.heroDecoration b{font-size:12px}.pricingSection{width:calc(100% - 28px);padding:78px 0}.sectionIntro h2,.valueHeader h2{font-size:57px}.billingRow{gap:9px;margin:32px 0 18px}.planCard{border-radius:23px}.planMain{padding:29px 23px}.planMain h3{font-size:47px}.priceBlock strong{font-size:55px}.planDetails{padding:30px 23px}.valueSection{padding:70px 22px}.valueGrid article{padding-left:40px}.ctaSection{width:calc(100% - 26px);padding-top:50px}.ctaCard{min-height:410px;padding:55px 20px;border-radius:25px}.ctaCard h2{font-size:57px}.ctaActions{flex-direction:column;gap:18px}.footerInner,.footerBottom{width:calc(100% - 28px)}.footerInner{grid-template-columns:1fr 1fr;gap:28px 18px}.footerBottom{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.billingSwitch span,.navCta,.primaryButton,.lightButton{transition:none}}
+
+/* CINEMATIC PRICING MOTION */
+.page:before{content:"";position:fixed;z-index:60;top:0;left:0;width:100%;height:3px;pointer-events:none;transform-origin:left;background:linear-gradient(90deg,#e7a63f,#ffe0a0,#e7a63f);animation:priceProgress linear both;animation-timeline:scroll(root)}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:0;inset:-20% -10%;pointer-events:none;background:radial-gradient(ellipse at 75% 48%,rgba(242,169,59,.13),transparent 30%),radial-gradient(ellipse at 15% 85%,rgba(22,35,55,.07),transparent 35%);animation:heroAtmosphere 12s ease-in-out infinite alternate}
+.heroInner{z-index:2;animation:priceHeroIn 1s cubic-bezier(.16,1,.3,1) both}
+.heroDecoration{animation:decorationFloat 8s ease-in-out infinite;transform-origin:center;will-change:transform}
+.heroDecoration:before{animation:decoBorder 7s linear infinite}
+.heroDecoration i{animation:decoGlow 5s ease-in-out infinite alternate}
+.heroDecoration span{display:inline-block;animation:logoPulse 5s ease-in-out infinite}
+.heroLink span{transition:transform .35s cubic-bezier(.16,1,.3,1),background .35s}
+.heroLink:hover span{transform:translateY(5px);background:#f5e7cf}
+.planCard{position:relative;transition:transform .65s cubic-bezier(.16,1,.3,1),box-shadow .65s;box-shadow:0 28px 80px rgba(15,23,42,.07)}
+.planCard:hover{transform:translateY(-9px);box-shadow:0 42px 110px rgba(15,23,42,.14)}
+.planMain:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 45%,transparent 70%);transform:translateX(-120%);animation:planShimmer 9s ease-in-out 2s infinite}
+.planMain:after{animation:planAura 8s ease-in-out infinite alternate}
+.priceBlock strong{display:inline-block;transition:transform .35s cubic-bezier(.16,1,.3,1);animation:pricePop .5s cubic-bezier(.16,1,.3,1)}
+.billingSwitch{box-shadow:0 0 0 0 rgba(242,169,59,0);transition:background .25s,box-shadow .25s}
+.billingSwitch:focus-visible{outline:3px solid rgba(242,169,59,.35);outline-offset:4px}
+.billingSwitch:hover{box-shadow:0 0 0 6px rgba(242,169,59,.12)}
+.billingSwitch span{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.planDetails li{transition:transform .3s,color .3s}
+.planDetails li:hover{transform:translateX(7px);color:var(--ink)}
+.check{transition:transform .35s cubic-bezier(.2,1.5,.4,1),background .25s}
+.planDetails li:hover .check{transform:rotate(12deg) scale(1.12);background:#f2b653}
+.valueGrid article{transition:padding-left .35s,border-color .35s}
+.valueGrid article:hover{padding-left:58px;border-color:rgba(15,23,42,.35)}
+.valueGrid article>span{transition:color .3s,transform .3s}
+.valueGrid article:hover>span{color:#b7791f;transform:scale(1.2)}
+.ctaCard{isolation:isolate}
+.ctaCard:after{content:"";position:absolute;z-index:0;inset:-1px;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.07) 48%,transparent 68%);transform:translateX(-120%);animation:ctaSweep 8s ease-in-out 1s infinite}
+.ctaCard:before{animation:ctaAura 8s ease-in-out infinite alternate}
+.lightButton{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.lightButton:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 15px 40px rgba(0,0,0,.18)}
+.navWrap{backdrop-filter:blur(18px)}
+@supports(animation-timeline:view()){
+ .sectionIntro,.billingRow,.planCard,.pricingDisclaimer,.valueHeader,.valueGrid article,.ctaCard,.footerInner>div{animation:priceScrollReveal linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+ .valueGrid article:nth-child(2){animation-range:entry 8% entry 45%}
+ .valueGrid article:nth-child(3){animation-range:entry 16% entry 52%}
+ .planDetails li{animation:priceScrollReveal linear both;animation-timeline:view();animation-range:entry 0% entry 32%}
+ .planDetails li:nth-child(2){animation-range:entry 5% entry 37%}
+ .planDetails li:nth-child(3){animation-range:entry 10% entry 42%}
+ .planDetails li:nth-child(4){animation-range:entry 15% entry 47%}
+ .planDetails li:nth-child(5){animation-range:entry 20% entry 52%}
+}
+@keyframes priceProgress{to{transform:scaleX(1)}}
+@keyframes priceHeroIn{from{opacity:0;transform:translate3d(0,42px,0);filter:blur(8px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes decorationFloat{0%,100%{transform:translateY(-50%) rotate(-8deg)}50%{transform:translateY(calc(-50% - 18px)) rotate(-3deg)}}
+@keyframes decoBorder{to{transform:rotate(360deg)}}
+@keyframes decoGlow{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes heroAtmosphere{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.05)}}
+@keyframes planShimmer{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes planAura{from{transform:scale(.85);opacity:.55}to{transform:scale(1.12);opacity:1}}
+@keyframes pricePop{from{opacity:.45;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ctaSweep{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes ctaAura{from{transform:scale(.85);opacity:.5}to{transform:scale(1.12);opacity:1}}
+@keyframes priceScrollReveal{from{opacity:.12;transform:translate3d(0,55px,0) scale(.975);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@media(max-width:680px){.heroDecoration{animation-duration:10s}.planCard:hover{transform:none}.valueGrid article:hover{padding-left:48px}}
+@media(prefers-reduced-motion:reduce){.page:before,.hero:before,.heroInner,.heroDecoration,.heroDecoration:before,.heroDecoration i,.heroDecoration span,.planMain:before,.planMain:after,.priceBlock strong,.ctaCard:after,.ctaCard:before{animation:none!important}.planCard,.lightButton,.valueGrid article,.planDetails li,.heroLink span{transition:none!important;transform:none!important}@supports(animation-timeline:view()){.sectionIntro,.billingRow,.planCard,.pricingDisclaimer,.valueHeader,.valueGrid article,.ctaCard,.footerInner>div,.planDetails li{animation:none!important}}}

@@ -311,7 +311,7 @@ export default function CompanyPage() {
             <a href="#about">About</a>
             <a href="/pricing">Pricing</a>
           </div>
-          <a className={styles.navCta} href={DEMO_URL}>
+          <a className={styles.navCta} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
             Try Demo <Icon name="arrowUp" size={16} />
           </a>
           <details className={styles.mobileMenu}>
@@ -322,7 +322,9 @@ export default function CompanyPage() {
               <a href="#flow">How It Works</a>
               <a href="#about">About</a>
               <a href="/pricing">Pricing</a>
-              <a className={styles.mobileCta} href={DEMO_URL}>Try Demo <Icon name="arrowUp" size={16} /></a>
+              <a className={styles.mobileCta} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Try Demo <Icon name="arrowUp" size={16} />
+              </a>
             </div>
           </details>
         </nav>
@@ -336,8 +338,8 @@ export default function CompanyPage() {
             Q-Order membantu bisnis F&amp;B mengubah proses pemesanan manual menjadi pengalaman digital yang lebih cepat, praktis, dan terorganisir.
           </p>
           <div className={styles.heroActions}>
-            <a className={styles.primaryButton} href={DEMO_URL}>
-              <p style={{color: 'white'}}>Try Now <Icon name="arrow" size={17} /></p>
+            <a className={styles.primaryButton} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+              Try Now <Icon name="arrow" size={17} />
             </a>
             <a className={styles.textButton} href="#features">
               Explore features <Icon name="arrow" size={16} />
@@ -375,7 +377,7 @@ export default function CompanyPage() {
           />
           <div className={styles.problemQuote}>
             <span>“</span>
-            <p>Technology shouldn't complicate ordering. It should simplify it.</p>
+            <p>Technology shouldn&apos;t complicate ordering. It should simplify it.</p>
           </div>
         </div>
         <div className={styles.problemGrid}>
@@ -406,14 +408,14 @@ export default function CompanyPage() {
           <div className={styles.demoCopy}>
             <h2>See Q-Order<br />in action.</h2>
             <p>Jelajahi alur pemesanan digital yang dirancang untuk pelanggan dan operasional F&amp;B.</p>
-            <a className={styles.darkButton} href={DEMO_URL}>
-              <p style={{ color: 'black'}}>Try Demo <Icon name="arrowUp" size={17} /></p>
+            <a className={styles.darkButton} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+              Try Demo <Icon name="arrowUp" size={17} />
             </a>
           </div>
           <div className={styles.browserMockup}>
             <div className={styles.browserBar}>
               <span /><span /><span />
-              <div className={styles.browserAddress}>q-order-ubsi.vercel.app/{DEMO_URL.split('/').pop()}</div>
+              <div className={styles.browserAddress}>q-order-ubsi.vercel.app/demo</div>
             </div>
             <div className={styles.browserBody}>
               <div className={styles.browserSidebar}>
@@ -457,7 +459,9 @@ export default function CompanyPage() {
               </div>
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
-              <a href={DEMO_URL}>Explore <Icon name="arrow" size={15} /></a>
+              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Explore <Icon name="arrow" size={15} />
+              </a>
             </article>
           ))}
         </div>
@@ -559,7 +563,6 @@ export default function CompanyPage() {
               <span className={styles.useCaseIcon}><Icon name={item.icon} size={22} /></span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-              <span className={styles.caseArrow}><Icon name="arrowUp" size={17} /></span>
             </article>
           ))}
         </div>
@@ -569,9 +572,6 @@ export default function CompanyPage() {
         <div className={styles.aboutGrid}>
           <div className={styles.aboutVisual}>
             <div className={styles.aboutStamp}><span>Q</span><strong>ORDER</strong><small>BUILT BY Q ORDER</small></div>
-            <div className={styles.aboutLines}>
-              
-            </div>
             <div className={styles.aboutMiniCards}>
               <span>OBSERVE</span><span>BUILD</span><span>IMPROVE</span>
             </div>
@@ -637,7 +637,9 @@ export default function CompanyPage() {
           <h2>Let&apos;s make ordering<br /><em>less complicated.</em></h2>
           <p>Jelajahi pengalaman Q-Order dan lihat bagaimana proses pemesanan dapat dibuat lebih sederhana.</p>
           <div className={styles.heroActions}>
-            <a className={styles.lightButton} href={DEMO_URL}><p style={{ color: 'black' }}>Try Q-Order <Icon name="arrowUp" size={17} /></p></a>
+            <a className={styles.lightButton} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+              Try Q-Order <Icon name="arrowUp" size={17} />
+            </a>
             <a className={styles.finalTextButton} href="#top">Back to top <Icon name="arrowUp" size={15} /></a>
           </div>
         </div>
@@ -654,7 +656,9 @@ export default function CompanyPage() {
               <span>PRODUCT</span>
               <a href="#features">Features</a>
               <a href="#flow">How It Works</a>
-              <a href={DEMO_URL}>Live Demo</a>
+              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Live Demo
+              </a>
             </div>
             <div>
               <span>COMPANY</span>
@@ -666,7 +670,9 @@ export default function CompanyPage() {
             <div>
               <span>PROJECT</span>
               <a href="https://github.com/WhtDrc/q-order-ubsi" target="_blank" rel="noreferrer">GitHub</a>
-              <a href={DEMO_URL}>Demo</a>
+              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Demo
+              </a>
             </div>
           </div>
         </div>

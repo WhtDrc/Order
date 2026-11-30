@@ -41,14 +41,18 @@ export default function PricingPage() {
             <a href="/company#features">Features</a>
             <a href="/pricing" aria-current="page" className={styles.activeLink}>Pricing</a>
           </div>
-          <a className={styles.navCta} href={DEMO_URL}>Try Demo <ArrowIcon /></a>
+          <a className={styles.navCta} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+            Try Demo <ArrowIcon />
+          </a>
           <details className={styles.mobileMenu}>
             <summary aria-label="Open navigation"><span></span><span></span></summary>
             <div className={styles.mobilePanel}>
               <a href="/company">Company</a>
               <a href="/company#features">Features</a>
               <a href="/pricing">Pricing</a>
-              <a className={styles.mobileCta} href={DEMO_URL}>Try Demo <ArrowIcon /></a>
+              <a className={styles.mobileCta} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Try Demo <ArrowIcon />
+              </a>
             </div>
           </details>
         </nav>
@@ -135,7 +139,9 @@ export default function PricingPage() {
           <h2>Make every order<br /><em>count.</em></h2>
           <p>Mulai sederhanakan proses pemesanan dan bantu kelola operasional F&amp;B dengan Q-Order.</p>
           <div className={styles.ctaActions}>
-            <a className={styles.lightButton} href={whatsappUrl} target="_blank" rel="noreferrer">Talk to our team <ArrowIcon /></a>
+            <a className={styles.lightButton} href={whatsappUrl} target="_blank" rel="noreferrer">
+              <p style={{ color: 'black' }}>Talk to our team <ArrowIcon /></p>
+            </a>
             <a className={styles.backLink} href="/company">Explore Company Profile <span>↗</span></a>
           </div>
         </div>
@@ -144,7 +150,9 @@ export default function PricingPage() {
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div><Logo /><p>Digital ordering platform for modern F&amp;B.</p></div>
-          <div className={styles.footerLinks}><span>EXPLORE</span><a href="/company">Company Profile</a><a href="/company#features">Features</a><a href={DEMO_URL}>Live Demo</a></div>
+          <div className={styles.footerLinks}><span>EXPLORE</span><a href="/company">Company Profile</a><a href="/company#features">Features</a><a href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                Live Demo
+              </a></div>
           <div className={styles.footerLinks}><span>CONTACT</span><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp: 0823-1000-2562</a><a href="mailto:nabil.alzik@gmail.com">Email the team</a></div>
         </div>
         <div className={styles.footerBottom}><span>© 2026 Q-Order. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
