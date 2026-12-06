@@ -2,15 +2,16 @@ import { NextResponse } from "next/server";
 import { cancelUnpaid, confirmPayment } from "@/lib/confirm-payment";
 import { outcomeOf, verifySignature, type MidtransNotification } from "@/lib/payments/helpers";
 import { fetchStatus } from "@/lib/payments/midtrans";
+import { allow } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getPaymentContext } from "@/lib/tenant-config";
 
 /**
- * Notifikasi pembayaran dari Midtrans. Tiap toko memakai akun Midtrans sendiri. Daftarkan di Dashboard Midtrans toko,
- * Settings, Payment, Notification URL: https://ALAMAT-TOKO/api/webhooks/midtrans
- * Toko ditentukan dari pesanan (payment_ref), lalu tanda tangan diverifikasi dengan KUNCI TOKO ITU.
- * Balasan 200 = diterima. Selain itu Midtrans akan mencoba mengirim ulang.
- * Kegagalan database dibalas 503 (bukan 200) supaya pembayaran yang masuk tidak hilang diam-diam.
+ * Notifikasi pembayaran dari Midtrans. Daftarkan di Dashboard Midtrans, Settings, Payment, Notification URL:
+ * https://ALAMAT-APP/api/webhooks/midtrans
+ * Sejak 28 Okt 2026 tanda tangan notifikasi memakai Signature Secret Key (bukan Server Key), jadi pengecekan
+ * lama tidak lagi menjadi syarat. Sumber kebenaran adalah status resmi dari Status API Midtrans.
+ * Balasan 200 = diterima. Kegagalan database/Midtrans dibalas 5xx supaya Midtrans mengirim ulang.
  */
 export async function POST(request: Request) {
   let n: MidtransNotification;
@@ -25,17 +26,20 @@ export async function POST(request: Request) {
     .from("orders").select("id, total, payment_ref, tenant_id").eq("payment_ref", n.order_id ?? "").maybeSingle();
   if (orderError) {
     console.error("[midtrans] gagal membaca pesanan:", orderError.message);
-    return NextResponse.json({ error: "Database tidak tersedia." }, { status: 503 }); // Midtrans akan mengirim ulang
+    return NextResponse.json({ error: "Database tidak tersedia." }, { status: 503 });
   }
   if (!order) return NextResponse.json({ ok: true }); // bukan pesanan kita (mis. tes dari dashboard)
 
   const ctx = await getPaymentContext(order.tenant_id);
   if (ctx.provider !== "midtrans" || !ctx.midtrans) return NextResponse.json({ error: "Tidak aktif." }, { status: 404 });
-  if (!verifySignature(n, ctx.midtrans.serverKey)) {
-    return NextResponse.json({ error: "Tanda tangan tidak valid." }, { status: 403 });
+
+  // Tanda tangan lama (Server Key) hanya dipakai kalau kebetulan cocok. Kalau tidak cocok, tetap lanjut ke
+  // Status API, tetapi dibatasi jumlah permintaannya per pesanan.
+  if (!verifySignature(n, ctx.midtrans.serverKey) && !allow(`midtrans-hook:${order.id}`, 10, 60_000)) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
-  // Sumber kebenaran adalah status resmi dari Midtrans, bukan isi notifikasi (mencegah notifikasi lama diputar ulang).
+  // Sumber kebenaran adalah status resmi dari Midtrans, bukan isi notifikasi (mencegah notifikasi palsu/lama).
   let status;
   try {
     status = await fetchStatus(ctx.midtrans, order.payment_ref);
@@ -52,7 +56,6 @@ export async function POST(request: Request) {
   if (outcome === "paid") {
     const result = await confirmPayment(order.id, "gateway", order.tenant_id);
     if (!result.ok) {
-      // Gagal sementara (database): minta Midtrans mengirim ulang, jangan dicatat sebagai konflik.
       if (result.retry) return NextResponse.json({ error: "Gagal menyimpan." }, { status: 503 });
       // Uang masuk tapi pesanan sudah dibatalkan/berubah: perlu ditangani manual (refund).
       console.error(`[midtrans] PERLU TINDAKAN: ${order.id} dibayar tetapi tidak bisa dikonfirmasi: ${result.error}`);
