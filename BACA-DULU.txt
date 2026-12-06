@@ -1,0 +1,28 @@
+UPDATE Q-ORDER  (pasang sekitar 5 menit)
+
+Isi paket ini:
+  1. Webhook Midtrans + confirm-payment : pembayaran tidak hilang diam-diam kalau database error
+  2. Struk (halaman detail)             : waktu pesan, batas bayar, jam bayar
+  3. Laporan (/admin)                   : klik hari di grafik untuk melihat rincian hari itu
+  4. Halaman company                    : jarak antar seksi rata, tombol rapi
+
+LANGKAH
+  1. Hentikan "npm run dev" kalau sedang jalan.
+  2. Ekstrak ZIP ini ke C:\Enter, pilih "Replace / Timpa semua file". File yang ditimpa:
+       src\lib\confirm-payment.ts
+       src\app\api\webhooks\midtrans\route.ts
+       src\app\(staff)\admin\page.tsx
+       src\app\(staff)\admin\struk\[id]\page.tsx
+  3. Buka supabase\0007_batas_bayar.sql, copy semua isinya, tempel di
+     Supabase > SQL Editor > Run. (Tambah kolom batas bayar. Aman dijalankan berulang.)
+  4. Di C:\Enter jalankan:   node company-patch/patch-company.mjs
+     (memasang CSS baru dan merapikan halaman company; cadangan lama jadi file .bak)
+  5. Cek:   npm run tes     lalu     npm run build
+  6. Kalau lolos: hapus folder company-patch dan semua file .bak, lalu push ke GitHub.
+     Jalankan SQL 0007 juga di Supabase yang dipakai Vercel kalau databasenya berbeda.
+
+CATATAN
+  - Batas bayar default 15 menit (ubah angka 15 di file SQL kalau perlu). Pesanan lama tampil "-".
+  - Batas bayar baru tampil di halaman admin. Struk kertas, struk di WhatsApp, dan halaman
+    pelanggan belum berubah (butuh file receipt.tsx dan notify-order.ts).
+  - Kalau ada yang error, kembalikan file dari git (git checkout -- <file>) atau pakai file .bak.

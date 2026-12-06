@@ -339,7 +339,7 @@ export default function CompanyPage() {
           </p>
           <div className={styles.heroActions}>
             <a className={styles.primaryButton} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
-              Try Now <Icon name="arrow" size={17} />
+              <p style={{color: 'white'}}>Try Now <Icon name="arrow" size={17} /></p>
             </a>
             <a className={styles.textButton} href="#features">
               Explore features <Icon name="arrow" size={16} />
@@ -377,7 +377,7 @@ export default function CompanyPage() {
           />
           <div className={styles.problemQuote}>
             <span>“</span>
-            <p>Technology shouldn&apos;t complicate ordering. It should simplify it.</p>
+            <p>Technology shouldn't complicate ordering. It should simplify it.</p>
           </div>
         </div>
         <div className={styles.problemGrid}>
@@ -409,13 +409,13 @@ export default function CompanyPage() {
             <h2>See Q-Order<br />in action.</h2>
             <p>Jelajahi alur pemesanan digital yang dirancang untuk pelanggan dan operasional F&amp;B.</p>
             <a className={styles.darkButton} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
-              Try Demo <Icon name="arrowUp" size={17} />
+              <p style={{ color: 'black'}}>Try Demo <Icon name="arrowUp" size={17} /></p>
             </a>
           </div>
           <div className={styles.browserMockup}>
             <div className={styles.browserBar}>
               <span /><span /><span />
-              <div className={styles.browserAddress}>q-order-ubsi.vercel.app/demo</div>
+              <div className={styles.browserAddress}>q-order-ubsi.vercel.app/{DEMO_URL}</div>
             </div>
             <div className={styles.browserBody}>
               <div className={styles.browserSidebar}>
@@ -563,6 +563,7 @@ export default function CompanyPage() {
               <span className={styles.useCaseIcon}><Icon name={item.icon} size={22} /></span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
+              <span className={styles.caseArrow}><Icon name="arrowUp" size={17} /></span>
             </article>
           ))}
         </div>
@@ -572,6 +573,9 @@ export default function CompanyPage() {
         <div className={styles.aboutGrid}>
           <div className={styles.aboutVisual}>
             <div className={styles.aboutStamp}><span>Q</span><strong>ORDER</strong><small>BUILT BY Q ORDER</small></div>
+            <div className={styles.aboutLines}>
+              
+            </div>
             <div className={styles.aboutMiniCards}>
               <span>OBSERVE</span><span>BUILD</span><span>IMPROVE</span>
             </div>
@@ -638,7 +642,7 @@ export default function CompanyPage() {
           <p>Jelajahi pengalaman Q-Order dan lihat bagaimana proses pemesanan dapat dibuat lebih sederhana.</p>
           <div className={styles.heroActions}>
             <a className={styles.lightButton} href={DEMO_URL} target="_blank" rel="noopener noreferrer">
-              Try Q-Order <Icon name="arrowUp" size={17} />
+              <p style={{ color: 'black' }}>Try Q-Order <Icon name="arrowUp" size={17} /></p>
             </a>
             <a className={styles.finalTextButton} href="#top">Back to top <Icon name="arrowUp" size={15} /></a>
           </div>

@@ -48,6 +48,12 @@ export default async function ReceiptDetailPage({ params, searchParams }: { para
     paid_label: order.paid_at ? formatDateTime(order.paid_at) : null,
   };
 
+  // Batas bayar (kolom payment_expires_at, migrasi 0007) dibaca terpisah supaya tidak bergantung pada file types.
+  const dueAt = (data as unknown as { payment_expires_at?: string | null }).payment_expires_at ?? null;
+  const paidMin = order.paid_at ? Math.max(0, Math.floor((Date.parse(order.paid_at) - Date.parse(order.created_at)) / 60_000)) : null;
+  const paidLate = !!(dueAt && order.paid_at && Date.parse(order.paid_at) > Date.parse(dueAt));
+  const paidNote = paidMin === null ? "" : ` · ${paidMin < 1 ? "kurang dari 1 menit" : `${paidMin} menit`} setelah dipesan${paidLate ? ", melewati batas bayar" : ""}`;
+
   // Riwayat perubahan + hasil pengiriman WhatsApp digabung dan diurutkan menurut waktu.
   const timeline = [
     ...((events ?? []) as Event[]).map((e) => ({
@@ -76,8 +82,9 @@ export default async function ReceiptDetailPage({ params, searchParams }: { para
         <div className="grid content-start gap-5">
           <Panel title="Data pesanan">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-              <dt className="text-muted">Dibuat</dt><dd>{formatDateTime(order.created_at)}</dd>
-              <dt className="text-muted">Dibayar</dt><dd>{order.paid_at ? `${formatDateTime(order.paid_at)} (${order.paid_via === "gateway" ? "otomatis lewat gateway" : "ditandai kasir"})` : "Belum"}</dd>
+              <dt className="text-muted">Waktu pesan</dt><dd>{formatDateTime(order.created_at)}</dd>
+              <dt className="text-muted">Batas bayar</dt><dd>{dueAt ? formatDateTime(dueAt) : "-"}</dd>
+              <dt className="text-muted">Dibayar</dt><dd>{order.paid_at ? `${formatDateTime(order.paid_at)} (${order.paid_via === "gateway" ? "otomatis lewat gateway" : "ditandai kasir"})${paidNote}` : "Belum"}</dd>
               <dt className="text-muted">Pelanggan</dt><dd>{order.customer_name ?? "-"}{order.customer_phone ? ` · ${order.customer_phone}` : ""}</dd>
               {order.pickup_date && (<><dt className="text-muted">Pengambilan</dt><dd>{formatDate(order.pickup_date)}</dd></>)}
               {order.note && (<><dt className="text-muted">Catatan pelanggan</dt><dd>{order.note}</dd></>)}

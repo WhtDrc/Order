@@ -6,7 +6,11 @@ import { cancelCharge } from "@/lib/payments";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getPaymentContext } from "@/lib/tenant-config";
 
-export type ConfirmResult = { ok: true; already?: boolean } | { ok: false; error: string };
+/**
+ * `retry: true` = gagal sementara (database bermasalah), bukan konflik. Pemanggil seperti webhook
+ * harus membalas error supaya gateway mengirim ulang, jangan dianggap selesai.
+ */
+export type ConfirmResult = { ok: true; already?: boolean } | { ok: false; error: string; retry?: boolean };
 
 /**
  * Satu-satunya jalur menandai lunas: dipakai kasir (manual) dan webhook gateway (otomatis).
@@ -17,9 +21,13 @@ export type ConfirmResult = { ok: true; already?: boolean } | { ok: false; error
  */
 export async function confirmPayment(orderId: string, via: "manual" | "gateway", tenantId: string, actor?: { id: string; name: string }): Promise<ConfirmResult> {
   const admin = createAdminClient();
-  const { data: order } = await admin
+  const { data: order, error: readError } = await admin
     .from("orders").select("id, status, payment_status, order_type, order_items(qty, prep_minutes)")
     .eq("id", orderId).eq("tenant_id", tenantId).maybeSingle();
+  if (readError) {
+    console.error("[confirm-payment] gagal membaca pesanan:", readError.message);
+    return { ok: false, error: "Gagal membaca pesanan. Coba lagi.", retry: true };
+  }
   if (!order) return { ok: false, error: "Pesanan tidak ditemukan." };
   if (order.payment_status === "paid") return { ok: true, already: true };
   if (order.status !== "awaiting_payment") return { ok: false, error: "Pesanan sudah berubah." };
@@ -50,7 +58,7 @@ export async function confirmPayment(orderId: string, via: "manual" | "gateway",
     .select("id").maybeSingle();
   if (error) {
     console.error("[confirm-payment] gagal:", error.message);
-    return { ok: false, error: "Gagal menyimpan. Coba lagi." };
+    return { ok: false, error: "Gagal menyimpan. Coba lagi.", retry: true };
   }
   if (!data) return { ok: true, already: true }; // keduluan proses lain
 

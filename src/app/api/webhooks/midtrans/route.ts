@@ -10,6 +10,7 @@ import { getPaymentContext } from "@/lib/tenant-config";
  * Settings, Payment, Notification URL: https://ALAMAT-TOKO/api/webhooks/midtrans
  * Toko ditentukan dari pesanan (payment_ref), lalu tanda tangan diverifikasi dengan KUNCI TOKO ITU.
  * Balasan 200 = diterima. Selain itu Midtrans akan mencoba mengirim ulang.
+ * Kegagalan database dibalas 503 (bukan 200) supaya pembayaran yang masuk tidak hilang diam-diam.
  */
 export async function POST(request: Request) {
   let n: MidtransNotification;
@@ -20,7 +21,12 @@ export async function POST(request: Request) {
   }
 
   const admin = createAdminClient();
-  const { data: order } = await admin.from("orders").select("id, total, payment_ref, tenant_id").eq("payment_ref", n.order_id ?? "").maybeSingle();
+  const { data: order, error: orderError } = await admin
+    .from("orders").select("id, total, payment_ref, tenant_id").eq("payment_ref", n.order_id ?? "").maybeSingle();
+  if (orderError) {
+    console.error("[midtrans] gagal membaca pesanan:", orderError.message);
+    return NextResponse.json({ error: "Database tidak tersedia." }, { status: 503 }); // Midtrans akan mengirim ulang
+  }
   if (!order) return NextResponse.json({ ok: true }); // bukan pesanan kita (mis. tes dari dashboard)
 
   const ctx = await getPaymentContext(order.tenant_id);
@@ -46,6 +52,8 @@ export async function POST(request: Request) {
   if (outcome === "paid") {
     const result = await confirmPayment(order.id, "gateway", order.tenant_id);
     if (!result.ok) {
+      // Gagal sementara (database): minta Midtrans mengirim ulang, jangan dicatat sebagai konflik.
+      if (result.retry) return NextResponse.json({ error: "Gagal menyimpan." }, { status: 503 });
       // Uang masuk tapi pesanan sudah dibatalkan/berubah: perlu ditangani manual (refund).
       console.error(`[midtrans] PERLU TINDAKAN: ${order.id} dibayar tetapi tidak bisa dikonfirmasi: ${result.error}`);
       await admin.from("notification_log").insert({ order_id: order.id, tenant_id: order.tenant_id, kind: "payment_conflict", status: "failed", detail: result.error });
